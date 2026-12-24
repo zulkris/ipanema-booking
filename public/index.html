@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ipanema - сервис онлайн-записи</title>
+  <title>ИПАНЕМА - онлайн-запись</title>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="/" class="brand" data-link>
-        <svg class="brand-logo" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <polygon points="9,3 15,13 3,13" fill="#ffcf52" />
-          <rect x="19" y="3" width="12" height="12" rx="3" fill="#46bcaa" />
-          <polygon points="9,16 14,19 14,25 9,28 4,25 4,19" fill="#f35421" />
-          <rect x="19" y="18" width="12" height="7" rx="3.5" fill="#6c5dd3" />
-          <circle cx="9" cy="32" r="4" fill="#4d69fa" />
-        </svg>
-        <span class="brand-name">ipanema</span>
+      <a href="/" class="brand" data-link aria-label="Студия танцев Ипанема">
+        <img src="/ipanema-logo.svg" alt="ИПАНЕМА - Студия танцев" class="brand-logo-img" />
       </a>
       <nav class="nav-pill-bar">
         <a href="/" data-link id="nav-home">Главная</a>
@@ -38,7 +34,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <footer class="footer container">
-    <span>ipanema booking · слоты 60 мин · индивидуальный и групповой формат · тестовый код <code>0000</code> · webhook</span>
+    <span>ИПАНЕМА · Студия танцев · слоты 60 мин · индивидуальный и групповой формат · тестовый код <code>0000</code></span>
   </footer>
 
   <script src="/app.js"></script>

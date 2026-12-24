@@ -6,14 +6,12 @@ const WEEKDAYS = [
 ];
 const MONTHS_RU = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 
-const LOGO_SVG = `
-  <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-    <polygon points="9,3 15,13 3,13" fill="#ffcf52" />
-    <rect x="19" y="3" width="12" height="12" rx="3" fill="#46bcaa" />
-    <polygon points="9,16 14,19 14,25 9,28 4,25 4,19" fill="#f35421" />
-    <rect x="19" y="18" width="12" height="7" rx="3.5" fill="#6c5dd3" />
-    <circle cx="9" cy="32" r="4" fill="#4d69fa" />
-  </svg>
+const AUTH_LOGO_HTML = `
+  <div class="center">
+    <div class="auth-brand-badge">
+      <img src="/ipanema-logo.svg" alt="ИПАНЕМА - Студия танцев" />
+    </div>
+  </div>
 `;
 
 function esc(s) {
@@ -144,10 +142,7 @@ async function renderAdmin() {
       app.innerHTML = `
         <div class="zen-auth-wrap">
           <div class="card">
-            <div class="center" style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px">
-              ${LOGO_SVG}
-              <span style="font-weight:700; font-size:26px; color:var(--text); letter-spacing:-0.03em">ipanema</span>
-            </div>
+            ${AUTH_LOGO_HTML}
 
             <div class="segmented">
               <button class="segmented-btn ${authTab === 'login' ? 'active' : ''}" id="tab-login">Вход</button>
@@ -239,10 +234,10 @@ async function renderAdmin() {
   ).join('');
 
   app.innerHTML = `
-    <div class="card">
+    <div class="card card-dark">
       <div class="between">
         <div>
-          <span class="badge badge-ok" style="margin-bottom:6px">Кабинет администратора</span>
+          <span class="badge" style="margin-bottom:8px; background:rgba(242,254,100,0.14)">✦ Кабинет администратора</span>
           <h2 style="margin-bottom:2px">${esc(admin.first_name)} ${esc(admin.last_name)}</h2>
           <div class="muted small">${esc(admin.phone)}${admin.business_name ? ' · ' + esc(admin.business_name) : ''}</div>
         </div>
@@ -252,8 +247,8 @@ async function renderAdmin() {
         <label class="small muted" style="font-weight:600; display:block; margin-bottom:6px">Уникальная ссылка для записи клиентов:</label>
         <div class="link-box">
           <span style="flex:1" id="pub-link-text">${esc(public_url)}</span>
-          <button class="btn btn-secondary" id="btn-copy-link" style="padding:7px 13px">Копировать</button>
-          <a href="/b/${esc(admin.slug)}" data-link class="btn btn-primary" style="padding:7px 13px">Открыть</a>
+          <button class="btn btn-outline" id="btn-copy-link" style="padding:7px 14px">Копировать</button>
+          <a href="/b/${esc(admin.slug)}" data-link class="btn btn-primary" style="padding:7px 14px">Открыть</a>
         </div>
       </div>
     </div>
@@ -525,10 +520,7 @@ async function renderClient() {
     app.innerHTML = `
       <div class="zen-auth-wrap">
         <div class="card">
-          <div class="center" style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px">
-            ${LOGO_SVG}
-            <span style="font-weight:700; font-size:26px; color:var(--text); letter-spacing:-0.03em">ipanema</span>
-          </div>
+          ${AUTH_LOGO_HTML}
 
           <div class="center" style="margin-bottom:18px">
             <h2 style="margin-bottom:4px">Кабинет клиента</h2>
