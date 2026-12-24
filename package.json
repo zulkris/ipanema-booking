@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "start": "node src/server.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/unit.test.mjs test/api.test.mjs test/booking.test.mjs",
+    "test:unit": "node --test test/unit.test.mjs",
+    "test:api": "node --test test/api.test.mjs test/booking.test.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs",
+    "test:all": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=22.13.0"

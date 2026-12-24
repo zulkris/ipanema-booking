@@ -236,6 +236,15 @@ export function createBookingAtomic(db, { adminRow, clientRow, slotStart }) {
     throw err;
   }
 
+  // Reject slots in the past (MSK UTC+3, matching buildAvailableSlots)
+  const mskNow = new Date(Date.now() + 3 * 60 * 60 * 1000);
+  const slotUtcMs = Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), hour, 0, 0);
+  if (slotUtcMs <= mskNow.getTime()) {
+    const err = new Error('Нельзя записаться на прошедшее время');
+    err.status = 400;
+    throw err;
+  }
+
   const cap = admin.booking_format === 'individual' ? 1 : Math.max(1, admin.max_participants);
 
   db.exec('BEGIN IMMEDIATE');
