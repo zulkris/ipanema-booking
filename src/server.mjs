@@ -99,6 +99,19 @@ export function createApp({ dbPath, seed = true } = {}) {
         return sendJson(res, 200, { ok: true, time: new Date().toISOString() });
       }
 
+      // Canonical host redirect: never let users stay on *.fly.dev when PUBLIC_URL is configured
+      if ((method === 'GET' || method === 'HEAD') && selfBaseUrl) {
+        const reqHost = String(req.headers.host || '').split(':')[0].toLowerCase();
+        try {
+          const canonical = new URL(selfBaseUrl);
+          if (reqHost.endsWith('.fly.dev') && reqHost !== canonical.hostname.toLowerCase()) {
+            const target = `${canonical.origin}${req.url}`;
+            res.writeHead(301, { Location: target, 'Cache-Control': 'no-store' });
+            return res.end();
+          }
+        } catch {}
+      }
+
       // ---- ADMIN AUTH ----
       if (method === 'POST' && pathname === '/api/admin/auth/request-code') {
         const body = await readBody(req);
