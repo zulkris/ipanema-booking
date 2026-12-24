@@ -8,9 +8,7 @@ const MONTHS_RU = ['янв','фев','мар','апр','май','июн','июл
 
 const AUTH_LOGO_HTML = `
   <div class="center">
-    <div class="auth-brand-badge">
-      <img src="/ipanema-logo.svg" alt="ИПАНЕМА - Студия танцев" />
-    </div>
+    <img class="header__logo auth-brand-logo" src="/ipanema-logo.svg" alt="Ipanema Dance Studio" />
   </div>
 `;
 
@@ -234,10 +232,10 @@ async function renderAdmin() {
   ).join('');
 
   app.innerHTML = `
-    <div class="card card-dark">
+    <div class="card card-brand">
       <div class="between">
         <div>
-          <span class="badge" style="margin-bottom:8px; background:rgba(242,254,100,0.14)">✦ Кабинет администратора</span>
+          <span class="badge" style="margin-bottom:8px">Кабинет администратора</span>
           <h2 style="margin-bottom:2px">${esc(admin.first_name)} ${esc(admin.last_name)}</h2>
           <div class="muted small">${esc(admin.phone)}${admin.business_name ? ' · ' + esc(admin.business_name) : ''}</div>
         </div>
@@ -247,7 +245,7 @@ async function renderAdmin() {
         <label class="small muted" style="font-weight:600; display:block; margin-bottom:6px">Уникальная ссылка для записи клиентов:</label>
         <div class="link-box">
           <span style="flex:1" id="pub-link-text">${esc(public_url)}</span>
-          <button class="btn btn-outline" id="btn-copy-link" style="padding:7px 14px">Копировать</button>
+          <button class="btn btn-secondary" id="btn-copy-link" style="padding:7px 14px">Копировать</button>
           <a href="/b/${esc(admin.slug)}" data-link class="btn btn-primary" style="padding:7px 14px">Открыть</a>
         </div>
       </div>
