@@ -240,28 +240,27 @@ test('External webhook retries on 500 and sends valid HMAC-SHA256 signature', as
 
 test('Canonical domain redirect: *.fly.dev redirects 301 to PUBLIC_URL (except /healthz)', async () => {
   const { app, base } = await startTestServer();
+  const { port } = app.server.address();
   app.setBaseUrl('https://ipanema.zahar.st');
-  try {
-    // Redirect GET /admin from fly.dev -> ipanema.zahar.st
-    const r1 = await fetch(base + '/admin?x=1', {
-      headers: { Host: 'ipanema-booking.fly.dev' },
-      redirect: 'manual'
-    });
-    assert.equal(r1.status, 301);
-    assert.equal(r1.headers.get('location'), 'https://ipanema.zahar.st/admin?x=1');
 
-    // /healthz stays 200 even on fly.dev
-    const r2 = await fetch(base + '/healthz', {
-      headers: { Host: 'ipanema-booking.fly.dev' },
-      redirect: 'manual'
+  const rawGet = (path, host) => new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port, path, method: 'GET', headers: { Host: host } }, res => {
+      res.resume();
+      res.on('end', () => resolve({ status: res.statusCode, location: res.headers.location || '' }));
     });
+    req.on('error', reject);
+    req.end();
+  });
+
+  try {
+    const r1 = await rawGet('/admin?x=1', 'ipanema-booking.fly.dev');
+    assert.equal(r1.status, 301);
+    assert.equal(r1.location, 'https://ipanema.zahar.st/admin?x=1');
+
+    const r2 = await rawGet('/healthz', 'ipanema-booking.fly.dev');
     assert.equal(r2.status, 200);
 
-    // Canonical host ipanema.zahar.st does NOT redirect
-    const r3 = await fetch(base + '/admin', {
-      headers: { Host: 'ipanema.zahar.st' },
-      redirect: 'manual'
-    });
+    const r3 = await rawGet('/admin', 'ipanema.zahar.st');
     assert.equal(r3.status, 200);
   } finally {
     await app.close();
