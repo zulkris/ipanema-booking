@@ -3,33 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Онлайн-запись - Ипанема</title>
+  <title>ipanema - сервис онлайн-записи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="/" class="brand" data-link>
-        <span class="brand-dot"></span>
-        <span>Ipanema Booking</span>
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <polygon points="9,3 15,13 3,13" fill="#ffcf52" />
+          <rect x="19" y="3" width="12" height="12" rx="3" fill="#46bcaa" />
+          <polygon points="9,16 14,19 14,25 9,28 4,25 4,19" fill="#f35421" />
+          <rect x="19" y="18" width="12" height="7" rx="3.5" fill="#6c5dd3" />
+          <circle cx="9" cy="32" r="4" fill="#4d69fa" />
+        </svg>
+        <span class="brand-name">ipanema</span>
       </a>
-      <nav class="nav">
+      <nav class="nav-pill-bar">
         <a href="/" data-link id="nav-home">Главная</a>
         <a href="/admin" data-link id="nav-admin">Администратор</a>
-        <a href="/client" data-link id="nav-client">Кабинет клиента</a>
-        <a href="/webhooks" data-link id="nav-webhooks">Webhook-монитор</a>
+        <a href="/client" data-link id="nav-client">Клиент</a>
+        <a href="/webhooks" data-link id="nav-webhooks">Webhooks</a>
       </nav>
     </div>
   </header>
 
   <main class="container" id="app">
-    <div class="card">Загрузка...</div>
+    <div class="zen-card">Загрузка...</div>
   </main>
 
   <div id="toast" class="toast hidden"></div>
 
   <footer class="footer container">
-    <span>Прототип сервиса онлайн-записи (60-минутные слоты, индивидуальный и групповой формат, SMS-код <code>0000</code>, webhook)</span>
+    <span>ipanema booking · слоты 60 мин · индивидуальный и групповой формат · тестовый код <code>0000</code> · webhook</span>
   </footer>
 
   <script src="/app.js"></script>
